@@ -1,18 +1,23 @@
-# Usa uma imagem oficial do OpenResty com LuaRocks já instalada
-FROM openresty/openresty:alpine
+# Usa a imagem oficial do OpenResty baseada em Debian (Super Estável)
+FROM openresty/openresty:bullseye
 
-# Instala o framework Lapis e dependências de rede
-RUN apk add --no-cache openssl-dev build-base \
-    && luarocks install lapis
+# Instala o gerenciador LuaRocks e dependências básicas de compilação
+RUN apt-get update && apt-get install -y \
+    luarocks \
+    build-essential \
+    libssl-dev
 
-# Cria a pasta do site dentro do servidor da nuvem
+# Instala o framework Lapis
+RUN luarocks install lapis
+
+# Define a pasta do projeto dentro da nuvem
 WORKDIR /app
 
-# Copia os arquivos da sua pasta no PC para dentro da nuvem
+# Copia os arquivos da sua Wiki
 COPY . .
 
-# Expõe a porta de internet que configuramos
+# Libera a porta de internet padrão
 EXPOSE 80
 
-# Comando para iniciar o site de forma definitiva
+# Inicia o servidor do site
 CMD ["lapis", "server"]
