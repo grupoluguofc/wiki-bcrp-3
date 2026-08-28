@@ -20,4 +20,4 @@ COPY . .
 EXPOSE 80
 
 # Inicia o servidor do site
-CMD ["lapis", "server"]
+CMD ["lapis", "server", "production"]
