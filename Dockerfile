@@ -19,5 +19,6 @@ COPY . .
 # Libera a porta de internet padrão
 EXPOSE 80
 
-# Inicia o servidor do site
-CMD ["lapis", "server", "production"]
+# IA BOLSONAR-
+CMD lapis server production || cat logs/error.log
+
